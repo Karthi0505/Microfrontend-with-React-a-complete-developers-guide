@@ -1,6 +1,7 @@
 const {merge} = require('webpack-merge');
 const HtmlWebpackPlugin = require('html-webpack-plugin');
 const commonConfig = require('./webpack.common.js');
+const ModuleFederationPlugin = require('webpack/lib/container/ModuleFederationPlugin');
 
 const devConfig = {
   mode: 'development',
@@ -11,6 +12,14 @@ const devConfig = {
     }
   },
   plugins: [
+    new ModuleFederationPlugin({
+        name: 'marketing',
+        filename: 'remoteEntry.js',
+        exposes: {
+            './MarketingApp': './src/bootstrap', // this MarketingApp is the name that we will use in the container to import the marketing app. The path is the path to the bootstrap file in the marketing app.
+        },
+        shared: ['react', 'react-dom'], //this is to share the react and react-dom dependencies between the container and the marketing app. This is to avoid having multiple versions of react and react-dom in the same app.
+    }),
     new HtmlWebpackPlugin({
         template: './public/index.html',
     })

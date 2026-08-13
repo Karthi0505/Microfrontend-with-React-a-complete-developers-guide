@@ -1,5 +1,6 @@
 const {merge} = require('webpack-merge');
 const HtmlWebpackPlugin = require('html-webpack-plugin');
+const ModuleFederationPlugin = require('webpack/lib/container/ModuleFederationPlugin');
 const commonConfig = require('./webpack.common.js');
 
 const devConfig = {
@@ -7,13 +8,19 @@ const devConfig = {
   devServer: {
     port: 8080,
     historyApiFallback: {
-        index: '/index.html',
+        index: 'index.html',
     }
   },
   plugins: [
+    new ModuleFederationPlugin({
+        name: 'container',
+        remotes: {
+            marketing: 'marketing@http://localhost:8081/remoteEntry.js', //should match up with the name: 'marketing' and the port match up with thw devserver port in the marketing webpack config.
+        },
+    }),
     new HtmlWebpackPlugin({
         template: './public/index.html',
-    })
+    }),
   ]
 }
 

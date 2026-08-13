@@ -6,35 +6,8 @@ import Pricing from "./components/Pricing";
 
 export default () => {
 
-  // const [value, setValue] = useState('');
-  // const [searchText, setSearchText] = useState('');
-
-
-  // useEffect(() => {
-  //   fetch('https://jsonplaceholder.typicode.com/posts')
-  //     .then(response => response.json())
-  //     .then(data => {
-  //       // Handle the fetched data
-  //     });
-  // }, [searchText]);
-  
-
-  // const handleChange = (e) => {
-  //   setValue(e.target.value);
-
-  //   setTimeout(() => {
-  //     setSearchText(value);
-  //   }, 500);
-  // }
-
  return(
   <div>
-
-    <input onChange={handleChange} value={value} />
-
-
-
-
 
     <StylesProvider>
       <BrowserRouter>
